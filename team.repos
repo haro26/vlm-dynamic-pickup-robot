@@ -1,0 +1,25 @@
+repositories:
+  husarion_asset_msgs:
+    type: git
+    url: https://github.com/husarion/husarion_asset_msgs.git
+    version: 45e1d686c761431e6cbb7fae066f2eb516b091da
+  husarion_components_description:
+    type: git
+    url: https://github.com/husarion/husarion_components_description.git
+    version: bfe264cbf469b6d190bd084d7a48f9ceb1e6f6d9
+  husarion_controllers:
+    type: git
+    url: https://github.com/husarion/husarion_controllers
+    version: e09a2809f67ba956864d5530dc972f43b3d1e44f
+  husarion_gz_worlds:
+    type: git
+    url: https://github.com/husarion/husarion_gz_worlds
+    version: e61b2e0aeab0af89db4c5cb69d5405691dc6845e
+  rosbot_ros:
+    type: git
+    url: https://github.com/husarion/rosbot_ros.git
+    version: 9e1600e4f1adab69f1e8c1ba121780a0b42a5eec
+  tf_namespace_bridge:
+    type: git
+    url: https://github.com/husarion/tf_namespace_bridge
+    version: 24fb9d1631152240cd323f8a483db188500078dc
