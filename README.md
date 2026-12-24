@@ -1,7 +1,4 @@
 # vlm-dynamic-pickup-robot
-VLM-based dynamic environment understanding and safe object collection robot using ROS 2 Jazzy.
-
-# vlm-dynamic-pickup-robot
 
 VLM 기반 동적 환경 이해 및 안전한 물체 수거 로봇
 ROS 2 Jazzy · Gazebo Harmonic · Husarion ROSbot XL + OpenMANIPULATOR-X (시뮬레이션)
@@ -10,14 +7,14 @@ ROS 2 Jazzy · Gazebo Harmonic · Husarion ROSbot XL + OpenMANIPULATOR-X (시뮬
 
 - **목표**: 사무실 실내에서 사람과 파티션을 피하면서 목표 물체를 찾아가 집어 오는 로봇
 - **구조**: 빠른 반응(갑자기 끼어든 사람 피하기)은 YOLO · 추적 · Nav2가, 큰 판단("저 사람이 이쪽으로 오니까 기다려")은 VLM이 몇 초에 한 번씩 맡는다
-- **일정**: 12/26 주제발표 · 1/23 중간발표 · 1/30 기능 동결 · 2/6 최종발표
+- **일정**: 1/23 중간발표 · 1/30 기능 동결 · 2/6 최종발표
 
 ## 팀
 
 | 파트 | 담당 | 하는 일 |
 |---|---|---|
 | A 인식 | 수혁 / 동현 (12/27 확정) | 센서, YOLO 탐지, 추적(MOT), depth로 3D 위치 |
-| B 판단 | 민경 | VLM, 행동 결정 노드, 작업 순서 상태 머신, 발표 총괄 |
+| B 판단 | 민경 | VLM, 행동 결정 노드, 작업 순서 상태 머신 |
 | C 내비 · 시나리오 | 원진 | SLAM, Nav2, 동적 장애물 회피, 사람 · 파티션 시나리오 |
 | D 팔 · 월드 | 수혁 / 동현 (12/27 확정) | MoveIt 2, 집기, 정적 사무실 월드 |
 | 통합 리드 | 수혁 | 인터페이스 문서, 공용 메시지, main 관리, 통합 테스트 |
@@ -39,6 +36,25 @@ vlm-dynamic-pickup-robot/
 ```
 
 패키지 이름 앞의 `vdp_`는 ROS 기본 패키지(`perception` 등)와 이름이 겹치지 않게 붙인 것.
+
+## 패키지가 하는 일
+
+| 패키지 | 비유 | 하는 일 | 담당 |
+|---|---|---|---|
+| `vdp_worlds` | 무대 | Gazebo 사무실 월드, 사람 · 파티션 시나리오 | 정적: 민경 → D, 동적: 원진 |
+| `vdp_perception` | 눈 | 카메라로 사람 · 컵을 찾고 3D 위치 · 움직임 추적 | A |
+| `vdp_decision` | 머리 | 상황을 보고 "기다려 / 돌아가 / 집어" 결정 (VLM) | B |
+| `vdp_navigation` | 다리 | 장애물을 피해 목적지까지 이동 (Nav2) | C |
+| `vdp_manipulation` | 손 | 팔로 컵 집기 (MoveIt 2) | D |
+| `vdp_bringup` | 실행 버튼 | 전체를 한 번에 켜는 launch, 맵, RViz 설정 | 통합 리드 |
+
+패키지끼리 주고받는 메시지 4개(추적 물체 목록 · 상황 판단 결과 · 행동 명령 · 작업 상태)는 `docs/interfaces.md`에 정리한다.
+
+~~~
+vdp_worlds (시뮬) ─ 카메라·라이다 ─▶ vdp_perception ─ 추적 물체 목록 ─▶ vdp_decision
+vdp_decision ─ 행동 명령 ─▶ vdp_navigation / vdp_manipulation
+vdp_navigation / vdp_manipulation ─ 작업 상태 ─▶ vdp_decision
+~~~
 
 ## 설치 (처음 한 번)
 
@@ -150,15 +166,4 @@ PR 설명은 두 줄이면 충분하다:
 
 - **30분 넘게 막히면** 혼자 붙잡지 말고 단톡에 공유한다.
 - 할 일 시트에서 상태를 `막힘`으로 바꾼다.
-- 해결하면 아래 "막혔던 것" 표에 한 줄 추가한다.
 
----
-
-# 막혔던 것 (겪은 사람이 계속 추가)
-
-| 증상 | 해결 |
-|---|---|
-| `sudo rosdep init`에서 already initialized 에러 | 이미 한 PC라서 그런 것. 무시 |
-| launch 파일을 못 찾음 | `simulation.yaml` 대신 `simulation.launch.py`로 |
-| `git push`에서 비밀번호가 안 먹힘 | GitHub 비번은 안 됨. `sudo apt install gh` → `gh auth login` |
-|  |  |
