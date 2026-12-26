@@ -1,0 +1,7 @@
+# 가상환경(~/venvs/vdp_perception)용. torch는 CPU 빌드를 먼저 따로 설치한다. docs/REPORT.md 참고
+numpy<2
+ultralytics==8.4.259
+onnx==1.24.0
+onnxruntime==1.32.0
+# 선택: backend 비교용
+openvino==2026.5.1
