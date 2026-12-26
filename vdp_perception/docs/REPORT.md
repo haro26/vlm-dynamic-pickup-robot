@@ -1,6 +1,6 @@
 # vdp_perception 0~3단계 결과 보고서
 
-2026-12-26, 브랜치 `a/perception-pipeline` (push 안 함)
+2026-12-26, 브랜치 `a/perception-pipeline`
 
 ## 1. 요약
 
