@@ -1,0 +1,6 @@
+source;share/office_dynamic_world/hook/cmake_prefix_path.dsv
+source;share/office_dynamic_world/hook/cmake_prefix_path.sh
+source;share/office_dynamic_world/local_setup.bash
+source;share/office_dynamic_world/local_setup.dsv
+source;share/office_dynamic_world/local_setup.sh
+source;share/office_dynamic_world/local_setup.zsh
