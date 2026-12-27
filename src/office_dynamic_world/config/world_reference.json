@@ -1,0 +1,35 @@
+{
+  "coordinate_system": {
+    "unit": "meter",
+    "origin": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "status": "pending_static_world_team"
+    },
+    "axis": {
+      "x": "right",
+      "y": "up",
+      "z": "vertical"
+    },
+    "rotation": {
+      "type": "yaw",
+      "unit": "radian",
+      "reference": "+X",
+      "positive_direction": "counterclockwise"
+    }
+  },
+
+  "office_environment": {
+    "width": null,
+    "length": null,
+    "corridor_width": null,
+    "status": "pending_static_world_team"
+  },
+
+  "integration": {
+    "static_world_owner": "static_world_member",
+    "dynamic_world_owner": "dynamic_world_member",
+    "coordinate_alignment": "required"
+  }
+}

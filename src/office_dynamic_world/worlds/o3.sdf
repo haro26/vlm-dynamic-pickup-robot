@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="office_dynamic">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <direction>-0.5 0.5 -1</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+    </light>
+    <model name="person_3">
+      <static>true</static>
+      <pose>2.0 4.0 0 0 0 1.5707963267948966</pose>
+      <link name="torso">
+        <visual name="torso_visual">
+          <pose>0 0 1.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.18</radius>
+              <length>0.75</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.3 0.8 1</ambient>
+            <diffuse>0.1 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="head">
+        <visual name="head_visual">
+          <pose>0 0 1.65 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.13</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.8 0.6 0.45 1</ambient>
+            <diffuse>0.8 0.6 0.45 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="left_leg">
+        <visual name="left_leg_visual">
+          <pose>-0.10 0 0.375 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.07</radius>
+              <length>0.75</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.4 1</ambient>
+            <diffuse>0.1 0.1 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="right_leg">
+        <visual name="right_leg_visual">
+          <pose>0.10 0 0.375 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.07</radius>
+              <length>0.75</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.4 1</ambient>
+            <diffuse>0.1 0.1 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="left_arm">
+        <visual name="left_arm_visual">
+          <pose>-0.25 0 1.1 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.055</radius>
+              <length>0.65</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.6 0.45 1</ambient>
+            <diffuse>0.8 0.6 0.45 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="right_arm">
+        <visual name="right_arm_visual">
+          <pose>0.25 0 1.1 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.055</radius>
+              <length>0.65</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.6 0.45 1</ambient>
+            <diffuse>0.8 0.6 0.45 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="person_4">
+      <static>true</static>
+      <pose>2.0 5.0 0 0 0 -1.5707963267948966</pose>
+      <link name="torso">
+        <visual name="torso_visual">
+          <pose>0 0 1.05 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.18</radius>
+              <length>0.75</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.3 0.8 1</ambient>
+            <diffuse>0.1 0.3 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="head">
+        <visual name="head_visual">
+          <pose>0 0 1.65 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.13</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.8 0.6 0.45 1</ambient>
+            <diffuse>0.8 0.6 0.45 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="left_leg">
+        <visual name="left_leg_visual">
+          <pose>-0.10 0 0.375 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.07</radius>
+              <length>0.75</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.4 1</ambient>
+            <diffuse>0.1 0.1 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="right_leg">
+        <visual name="right_leg_visual">
+          <pose>0.10 0 0.375 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.07</radius>
+              <length>0.75</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.4 1</ambient>
+            <diffuse>0.1 0.1 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="left_arm">
+        <visual name="left_arm_visual">
+          <pose>-0.25 0 1.1 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.055</radius>
+              <length>0.65</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.6 0.45 1</ambient>
+            <diffuse>0.8 0.6 0.45 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="right_arm">
+        <visual name="right_arm_visual">
+          <pose>0.25 0 1.1 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.055</radius>
+              <length>0.65</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.6 0.45 1</ambient>
+            <diffuse>0.8 0.6 0.45 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

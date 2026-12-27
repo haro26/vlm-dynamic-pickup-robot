@@ -1,0 +1,48 @@
+{
+  "coordinate_note": "모든 좌표는 임시값이며 정적 월드 확정 후 수정",
+
+  "pedestrians": [
+    {
+      "id": "person_1",
+      "scenario": "O1",
+      "behavior": "appear_and_walk",
+      "start": [-2.0, 0.0],
+      "waypoints": [
+        [-1.0, 0.0],
+        [2.0, 0.0]
+      ],
+      "speed": 0.8,
+      "delay": 3.0
+    },
+    {
+      "id": "person_2",
+      "scenario": "O2",
+      "behavior": "walk_toward",
+      "start": [4.0, 2.0],
+      "waypoints": [
+        [2.0, 2.0],
+        [0.0, 2.0]
+      ],
+      "speed": 0.7,
+      "delay": 0.0
+    },
+    {
+      "id": "person_3",
+      "scenario": "O3",
+      "behavior": "talk",
+      "start": [2.0, 4.0],
+      "end": [2.0, 4.0],
+      "speed": 0.0,
+      "delay": 0.0
+    },
+    {
+      "id": "person_4",
+      "scenario": "O3",
+      "behavior": "talk",
+      "start": [2.0, 5.0],
+      "end": [2.0, 5.0],
+      "speed": 0.0,
+      "delay": 0.0
+    }
+  ]
+}
