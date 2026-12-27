@@ -1,0 +1,44 @@
+[0.019s] Invoking command in '/home/jeong-wonjin/office_ws/build/office_dynamic_world': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/jeong-wonjin/office_ws/src/office_dynamic_world -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/jeong-wonjin/office_ws/install/office_dynamic_world
+[0.343s] -- The C compiler identification is GNU 13.3.0
+[0.632s] -- The CXX compiler identification is GNU 13.3.0
+[0.665s] -- Detecting C compiler ABI info
+[0.832s] -- Detecting C compiler ABI info - done
+[0.854s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.855s] -- Detecting C compile features
+[0.856s] -- Detecting C compile features - done
+[0.878s] -- Detecting CXX compiler ABI info
+[1.135s] -- Detecting CXX compiler ABI info - done
+[1.158s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.159s] -- Detecting CXX compile features
+[1.160s] -- Detecting CXX compile features - done
+[1.179s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[1.591s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.762s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[1.894s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[2.174s] -- Added test 'lint_cmake' to check CMake code style
+[2.177s] -- Added test 'xmllint' to check XML markup files
+[2.181s] -- Configuring done (2.1s)
+[2.187s] -- Generating done (0.0s)
+[2.190s] -- Build files have been written to: /home/jeong-wonjin/office_ws/build/office_dynamic_world
+[2.200s] Invoked command in '/home/jeong-wonjin/office_ws/build/office_dynamic_world' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/jeong-wonjin/office_ws/src/office_dynamic_world -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/jeong-wonjin/office_ws/install/office_dynamic_world
+[2.201s] Invoking command in '/home/jeong-wonjin/office_ws/build/office_dynamic_world': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jeong-wonjin/office_ws/build/office_dynamic_world -- -j8 -l8
+[2.293s] Invoked command in '/home/jeong-wonjin/office_ws/build/office_dynamic_world' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/jeong-wonjin/office_ws/build/office_dynamic_world -- -j8 -l8
+[2.334s] Invoking command in '/home/jeong-wonjin/office_ws/build/office_dynamic_world': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jeong-wonjin/office_ws/build/office_dynamic_world
+[2.362s] -- Install configuration: ""
+[2.364s] -- Execute custom install script
+[2.366s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/ament_index/resource_index/package_run_dependencies/office_dynamic_world
+[2.405s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/ament_index/resource_index/parent_prefix_path/office_dynamic_world
+[2.437s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/environment/ament_prefix_path.sh
+[2.456s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/environment/ament_prefix_path.dsv
+[2.471s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/environment/path.sh
+[2.486s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/environment/path.dsv
+[2.501s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/local_setup.bash
+[2.516s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/local_setup.sh
+[2.532s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/local_setup.zsh
+[2.547s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/local_setup.dsv
+[2.563s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/package.dsv
+[2.578s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/ament_index/resource_index/packages/office_dynamic_world
+[2.594s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/cmake/office_dynamic_worldConfig.cmake
+[2.610s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/cmake/office_dynamic_worldConfig-version.cmake
+[2.633s] -- Symlinking: /home/jeong-wonjin/office_ws/install/office_dynamic_world/share/office_dynamic_world/package.xml
+[2.652s] Invoked command in '/home/jeong-wonjin/office_ws/build/office_dynamic_world' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/jeong-wonjin/office_ws/build/office_dynamic_world
