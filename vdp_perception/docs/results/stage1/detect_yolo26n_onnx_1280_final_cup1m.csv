@@ -1,0 +1,2 @@
+class,model,distance_m,images,detected,rate,false_positives,mean_score,conf_thr,mean_ms
+cup,cup_blue,1.0,100,93,0.93,0,0.55,0.1,105.9

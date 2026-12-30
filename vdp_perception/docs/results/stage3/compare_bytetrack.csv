@@ -1,0 +1,16 @@
+test,trial,class,frames,ids_bytetrack_2d,ids_3d
+drive,0,person,35,1,1
+drive,1,person,33,1,1
+drive,2,person,32,1,1
+occlusion,0,person,44,2,1
+occlusion,1,person,40,2,1
+occlusion,2,person,39,2,1
+rotate,0,cup,45,1,1
+rotate,0,person,45,7,1
+rotate,1,cup,46,1,1
+rotate,1,person,46,4,1
+rotate,2,cup,47,2,1
+rotate,2,person,47,4,1
+walk,0,person,37,1,1
+walk,1,person,31,1,1
+walk,2,person,34,1,1

@@ -1,0 +1,49 @@
+# vdp_perception 설정. launch/perception.launch.py가 읽는다.
+detector_node:
+  ros__parameters:
+    use_sim_time: true
+    image_topic: /zed/zed_node/rgb/color/rect/image
+    image_reliable: true    # false면 큰 영상이 많이 유실된다. 발행 쪽이 BEST_EFFORT일 때만 false
+    model: yolo26n          # 처음 한 번 자동으로 내려받는다
+    backend: onnx           # onnx | openvino | pytorch (모두 CPU)
+    imgsz: 1280             # 640은 3배 빠르지만 컵을 1m 밖에서 거의 놓친다
+    confidence:
+      cup: 0.10             # 시뮬 컵은 점수가 낮게 나온다. 오검출이 보이면 올린다
+      person: 0.30
+    nms_iou: 0.5
+    max_rate: 10.0          # 최대 처리 주기(Hz). 실제 시간 기준
+    threads: 4
+
+tracker_node:
+  ros__parameters:
+    use_sim_time: true
+    target_frame: odom      # SLAM이 붙으면 map으로 바꾼다
+    depth_topic: /zed/zed_node/depth/depth_registered
+    rgb_info_topic: /zed/zed_node/rgb/color/rect/camera_info
+    depth_info_topic: /zed/zed_node/depth/camera_info
+    image_reliable: true
+    sync_slop: 0.05         # RGB와 depth 시각 차이 허용치(초)
+    wait_timeout: 0.5       # depth와 TF를 기다리는 최대 시간(실제 초). 넘으면 프레임을 버린다
+    depth:
+      center_ratio: 0.4     # 박스 가운데 몇 할을 볼지
+      min: 0.3
+      max: 20.0
+      min_pixels: 8
+      min_valid_ratio: 0.2
+      cluster_gap: 0.2      # 깊이가 이만큼(m) 벌어지면 다른 물체로 본다
+      min_cluster_ratio: 0.25
+    center_offset:          # 표면에서 물체 중심까지(m). 대략 반지름
+      cup: 0.045
+      person: 0.12
+    track:
+      confirm_hits: 3       # 이만큼 잡혀야 내보낸다
+      tentative_time: 0.6   # 확정 전 트랙을 놓쳤을 때 유지 시간(초)
+      hold_time: 0.5        # 놓친 뒤에도 예측 위치로 계속 내보내는 시간(초)
+      delete_time: 3.0      # 이 시간 넘게 못 보면 ID를 지운다(초)
+      gate: {cup: 0.3, person: 0.8}          # 같은 물체로 볼 최대 거리(m)
+      gate_growth: 0.5      # 놓친 시간 1초마다 넓어지는 거리(m)
+      accel_sigma: {cup: 0.2, person: 0.4}   # 클수록 빨리 반응하고 속도가 더 흔들린다
+      meas_sigma: 0.03
+      meas_sigma_per_m: 0.01
+      rotation_sigma: 0.18  # 카메라 회전 중 옆 방향 불확실도 = 이 값(초) x 각속도 x 거리
+      init_speed_sigma: {cup: 0.1, person: 1.0}
